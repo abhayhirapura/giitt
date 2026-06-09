@@ -2,18 +2,16 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import dotenv from 'dotenv';
 import { errorHandler } from './middleware/error';
 import { logger } from './config/logger';
-
-dotenv.config();
+import { env } from './config/env';
 
 const app = express();
 
 // Security Middlewares
 app.use(helmet());
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: env.CLIENT_URL,
   credentials: true
 }));
 
@@ -22,7 +20,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // HTTP Request Logger
-const morganFormat = process.env.NODE_ENV === 'development' ? 'dev' : 'combined';
+const morganFormat = env.NODE_ENV === 'development' ? 'dev' : 'combined';
 app.use(morgan(morganFormat, {
   stream: { write: (message) => logger.http(message.trim()) }
 }));

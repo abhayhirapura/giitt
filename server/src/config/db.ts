@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
 import { logger } from './logger';
+import { env } from './env';
 
 export const connectDB = async (): Promise<void> => {
-  const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/interview-prep';
+  const mongoURI = env.MONGODB_URI;
 
   try {
     mongoose.connection.on('connected', () => {

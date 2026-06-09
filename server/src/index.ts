@@ -1,13 +1,14 @@
 import app from './app';
 import { connectDB } from './config/db';
 import { logger } from './config/logger';
+import { env } from './config/env';
 
-const PORT = process.env.PORT || 5000;
+const PORT = env.PORT;
 
 // Connect to MongoDB first before starting server
 connectDB().then(() => {
   const server = app.listen(PORT, () => {
-    logger.info(`Server is running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`);
+    logger.info(`Server is running on port ${PORT} in ${env.NODE_ENV} mode`);
   });
 
   const handleTermination = (signal: string) => {
