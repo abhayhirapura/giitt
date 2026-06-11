@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { User } from '../models/User';
 import { AppError } from '../middleware/error';
 import { logger } from '../config/logger';
+import { generateAccessToken, generateRefreshToken } from '../utils/token';
 
 export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
@@ -26,7 +27,6 @@ export const register = async (req: Request, res: Response, next: NextFunction):
 
     logger.info(`User registered: ${user.email}`);
 
-    // In verification commits we will send the verification email. For now:
     res.status(201).json({
       success: true,
       message: 'Registration successful. Please verify your email.',
@@ -36,6 +36,76 @@ export const register = async (req: Request, res: Response, next: NextFunction):
         email: user.email,
         isVerified: user.isVerified,
       }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email }).select('+password');
+    if (!user) {
+      return next(new AppError('Invalid credentials', 401));
+    }
+
+    const isMatch = await user.comparePassword(password);
+    if (!isMatch) {
+      return next(new AppError('Invalid credentials', 401));
+    }
+
+    const tokenPayload = {
+      id: user._id.toString(),
+      role: user.role,
+      email: user.email,
+    };
+
+    const accessToken = generateAccessToken(tokenPayload);
+    const refreshToken = generateRefreshToken(tokenPayload);
+
+    // Save refresh token to db
+    user.refreshToken = refreshToken;
+    await user.save();
+
+    logger.info(`User logged in: ${user.email}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Logged in successfully',
+      data: {
+        accessToken,
+        refreshToken, // Also return in response for mobile or non-cookie clients
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          isVerified: user.isVerified,
+        }
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const logout = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { refreshToken } = req.body;
+    
+    if (refreshToken) {
+      const user = await User.findOne({ refreshToken });
+      if (user) {
+        user.refreshToken = undefined;
+        await user.save();
+      }
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Logged out successfully'
     });
   } catch (error) {
     next(error);
