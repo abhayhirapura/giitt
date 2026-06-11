@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { errorHandler } from './middleware/error';
 import { logger } from './config/logger';
 import { env } from './config/env';
+import authRoutes from './routes/auth';
 
 const app = express();
 
@@ -24,6 +25,9 @@ const morganFormat = env.NODE_ENV === 'development' ? 'dev' : 'combined';
 app.use(morgan(morganFormat, {
   stream: { write: (message) => logger.http(message.trim()) }
 }));
+
+// Routes
+app.use('/api/auth', authRoutes);
 
 // Health Check Route
 app.get('/health', (req, res) => {
