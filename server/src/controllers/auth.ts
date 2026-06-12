@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import { User } from '../models/User';
 import { AppError } from '../middleware/error';
 import { logger } from '../config/logger';
-import { generateAccessToken, generateRefreshToken } from '../utils/token';
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/token';
 
 export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
@@ -65,7 +65,6 @@ export const login = async (req: Request, res: Response, next: NextFunction): Pr
     const accessToken = generateAccessToken(tokenPayload);
     const refreshToken = generateRefreshToken(tokenPayload);
 
-    // Save refresh token to db
     user.refreshToken = refreshToken;
     await user.save();
 
@@ -76,7 +75,7 @@ export const login = async (req: Request, res: Response, next: NextFunction): Pr
       message: 'Logged in successfully',
       data: {
         accessToken,
-        refreshToken, // Also return in response for mobile or non-cookie clients
+        refreshToken,
         user: {
           id: user._id,
           name: user.name,
@@ -106,6 +105,51 @@ export const logout = async (req: Request, res: Response, next: NextFunction): P
     res.status(200).json({
       success: true,
       message: 'Logged out successfully'
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const refreshTokens = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { refreshToken } = req.body;
+    if (!refreshToken) {
+      return next(new AppError('Refresh token is required', 400));
+    }
+
+    // Verify token
+    let payload;
+    try {
+      payload = verifyRefreshToken(refreshToken);
+    } catch (error) {
+      return next(new AppError('Invalid or expired refresh token', 401));
+    }
+
+    // Check user and db matching token
+    const user = await User.findOne({ _id: payload.id, refreshToken });
+    if (!user) {
+      return next(new AppError('Invalid refresh token or user session ended', 401));
+    }
+
+    const tokenPayload = {
+      id: user._id.toString(),
+      role: user.role,
+      email: user.email,
+    };
+
+    const newAccessToken = generateAccessToken(tokenPayload);
+    const newRefreshToken = generateRefreshToken(tokenPayload);
+
+    user.refreshToken = newRefreshToken;
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      data: {
+        accessToken: newAccessToken,
+        refreshToken: newRefreshToken,
+      }
     });
   } catch (error) {
     next(error);
