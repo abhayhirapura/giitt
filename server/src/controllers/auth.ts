@@ -4,6 +4,7 @@ import { User } from '../models/User';
 import { AppError } from '../middleware/error';
 import { logger } from '../config/logger';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/token';
+import { sendVerificationEmail, sendPasswordResetEmail } from '../services/email';
 
 export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
@@ -27,6 +28,11 @@ export const register = async (req: Request, res: Response, next: NextFunction):
 
     logger.info(`User registered: ${user.email}`);
 
+    // Send email asynchronously
+    sendVerificationEmail(user.email, user.name, verificationToken).catch(err => {
+      logger.error(`Failed to send verification email to ${user.email}: ${err.message}`);
+    });
+
     res.status(201).json({
       success: true,
       message: 'Registration successful. Please verify your email.',
@@ -36,6 +42,38 @@ export const register = async (req: Request, res: Response, next: NextFunction):
         email: user.email,
         isVerified: user.isVerified,
       }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const verifyEmail = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { token } = req.body;
+    if (!token) {
+      return next(new AppError('Verification token is required', 400));
+    }
+
+    const user = await User.findOne({
+      verificationToken: token,
+      verificationTokenExpiry: { $gt: new Date() }
+    });
+
+    if (!user) {
+      return next(new AppError('Invalid or expired verification token', 400));
+    }
+
+    user.isVerified = true;
+    user.verificationToken = undefined;
+    user.verificationTokenExpiry = undefined;
+    await user.save();
+
+    logger.info(`Email verified for: ${user.email}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Email verified successfully. You can now log in.'
     });
   } catch (error) {
     next(error);
@@ -118,7 +156,6 @@ export const refreshTokens = async (req: Request, res: Response, next: NextFunct
       return next(new AppError('Refresh token is required', 400));
     }
 
-    // Verify token
     let payload;
     try {
       payload = verifyRefreshToken(refreshToken);
@@ -126,7 +163,6 @@ export const refreshTokens = async (req: Request, res: Response, next: NextFunct
       return next(new AppError('Invalid or expired refresh token', 401));
     }
 
-    // Check user and db matching token
     const user = await User.findOne({ _id: payload.id, refreshToken });
     if (!user) {
       return next(new AppError('Invalid refresh token or user session ended', 401));
