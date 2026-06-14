@@ -28,7 +28,6 @@ export const register = async (req: Request, res: Response, next: NextFunction):
 
     logger.info(`User registered: ${user.email}`);
 
-    // Send email asynchronously
     sendVerificationEmail(user.email, user.name, verificationToken).catch(err => {
       logger.error(`Failed to send verification email to ${user.email}: ${err.message}`);
     });
@@ -186,6 +185,68 @@ export const refreshTokens = async (req: Request, res: Response, next: NextFunct
         accessToken: newAccessToken,
         refreshToken: newRefreshToken,
       }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const forgotPassword = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { email } = req.body;
+    const user = await User.findOne({ email });
+    if (!user) {
+      // Don't leak user existence details, pretend it succeeded
+      res.status(200).json({
+        success: true,
+        message: 'If that email exists in our system, we have sent a recovery email.'
+      });
+      return;
+    }
+
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    user.resetPasswordToken = resetToken;
+    user.resetPasswordTokenExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+    await user.save();
+
+    sendPasswordResetEmail(user.email, user.name, resetToken).catch(err => {
+      logger.error(`Failed to send password reset email to ${user.email}: ${err.message}`);
+    });
+
+    res.status(200).json({
+      success: true,
+      message: 'If that email exists in our system, we have sent a recovery email.'
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const resetPassword = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { token, password } = req.body;
+
+    const user = await User.findOne({
+      resetPasswordToken: token,
+      resetPasswordTokenExpiry: { $gt: new Date() }
+    }).select('+password');
+
+    if (!user) {
+      return next(new AppError('Invalid or expired reset token', 400));
+    }
+
+    // Set new password (will trigger pre-save hashing)
+    user.password = password;
+    user.resetPasswordToken = undefined;
+    user.resetPasswordTokenExpiry = undefined;
+    user.refreshToken = undefined; // Invalidate current session
+    await user.save();
+
+    logger.info(`Password successfully reset for: ${user.email}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Password reset successful. You can now login with your new password.'
     });
   } catch (error) {
     next(error);
