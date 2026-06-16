@@ -5,9 +5,9 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { GuestRoute } from './components/GuestRoute';
+import Landing from './pages/Landing';
 
-// Placeholder/lazy loaded components to keep things compile-safe
-const Landing = () => <div className="p-8 text-center text-2xl">Landing Page</div>;
+// Placeholders
 const Login = () => <div className="p-8 text-center text-2xl">Login Page</div>;
 const Register = () => <div className="p-8 text-center text-2xl">Register Page</div>;
 const ForgotPassword = () => <div className="p-8 text-center text-2xl">Forgot Password Page</div>;
