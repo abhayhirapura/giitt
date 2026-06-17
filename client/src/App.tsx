@@ -7,9 +7,9 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { GuestRoute } from './components/GuestRoute';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
+import Register from './pages/Register';
 
 // Placeholders
-const Register = () => <div className="p-8 text-center text-2xl">Register Page</div>;
 const ForgotPassword = () => <div className="p-8 text-center text-2xl">Forgot Password Page</div>;
 const ResetPassword = () => <div className="p-8 text-center text-2xl">Reset Password Page</div>;
 const VerifyEmail = () => <div className="p-8 text-center text-2xl">Verify Email Page</div>;
