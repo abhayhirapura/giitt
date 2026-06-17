@@ -6,9 +6,9 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { GuestRoute } from './components/GuestRoute';
 import Landing from './pages/Landing';
+import Login from './pages/Login';
 
 // Placeholders
-const Login = () => <div className="p-8 text-center text-2xl">Login Page</div>;
 const Register = () => <div className="p-8 text-center text-2xl">Register Page</div>;
 const ForgotPassword = () => <div className="p-8 text-center text-2xl">Forgot Password Page</div>;
 const ResetPassword = () => <div className="p-8 text-center text-2xl">Reset Password Page</div>;
