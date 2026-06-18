@@ -8,10 +8,10 @@ import { GuestRoute } from './components/GuestRoute';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 // Placeholders
-const ForgotPassword = () => <div className="p-8 text-center text-2xl">Forgot Password Page</div>;
-const ResetPassword = () => <div className="p-8 text-center text-2xl">Reset Password Page</div>;
 const VerifyEmail = () => <div className="p-8 text-center text-2xl">Verify Email Page</div>;
 const Dashboard = () => <div className="p-8 text-center text-2xl">Dashboard Page</div>;
 const Profile = () => <div className="p-8 text-center text-2xl">Profile Page</div>;
