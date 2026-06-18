@@ -10,9 +10,9 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+import VerifyEmail from './pages/VerifyEmail';
 
 // Placeholders
-const VerifyEmail = () => <div className="p-8 text-center text-2xl">Verify Email Page</div>;
 const Dashboard = () => <div className="p-8 text-center text-2xl">Dashboard Page</div>;
 const Profile = () => <div className="p-8 text-center text-2xl">Profile Page</div>;
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
