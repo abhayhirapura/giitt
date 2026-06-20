@@ -6,21 +6,19 @@ import { errorHandler } from './middleware/error';
 import { logger } from './config/logger';
 import { env } from './config/env';
 import authRoutes from './routes/auth';
+import profileRoutes from './routes/profile';
 
 const app = express();
 
-// Security Middlewares
 app.use(helmet());
 app.use(cors({
   origin: env.CLIENT_URL,
   credentials: true
 }));
 
-// Request Parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// HTTP Request Logger
 const morganFormat = env.NODE_ENV === 'development' ? 'dev' : 'combined';
 app.use(morgan(morganFormat, {
   stream: { write: (message) => logger.http(message.trim()) }
@@ -28,8 +26,8 @@ app.use(morgan(morganFormat, {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
 
-// Health Check Route
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'healthy',
@@ -38,7 +36,6 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Global Error Handler
 app.use(errorHandler);
 
 export default app;
