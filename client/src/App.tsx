@@ -11,10 +11,10 @@ import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
+import Profile from './pages/Profile';
 
 // Placeholders
 const Dashboard = () => <div className="p-8 text-center text-2xl">Dashboard Page</div>;
-const Profile = () => <div className="p-8 text-center text-2xl">Profile Page</div>;
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
 
 const queryClient = new QueryClient({
