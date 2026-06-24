@@ -7,6 +7,7 @@ import { logger } from './config/logger';
 import { env } from './config/env';
 import authRoutes from './routes/auth';
 import profileRoutes from './routes/profile';
+import interviewRoutes from './routes/interview';
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use(morgan(morganFormat, {
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/interviews', interviewRoutes);
 
 app.get('/health', (req, res) => {
   res.status(200).json({
