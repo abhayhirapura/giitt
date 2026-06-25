@@ -13,7 +13,12 @@ import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
+import InterviewSetup from './pages/InterviewSetup';
 
+// Placeholders
+const InterviewSession = () => <div className="p-8 text-center text-2xl">Active Interview Session</div>;
+const InterviewFeedback = () => <div className="p-8 text-center text-2xl">Interview Feedback</div>;
+const InterviewHistory = () => <div className="p-8 text-center text-2xl">Interview History</div>;
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
 
 const queryClient = new QueryClient({
@@ -48,6 +53,10 @@ export const App: React.FC = () => {
               <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/interviews/new" element={<InterviewSetup />} />
+                <Route path="/interviews/:id/session" element={<InterviewSession />} />
+                <Route path="/interviews/:id/feedback" element={<InterviewFeedback />} />
+                <Route path="/interviews" element={<InterviewHistory />} />
               </Route>
 
               {/* Fallback */}
