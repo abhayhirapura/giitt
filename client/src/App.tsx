@@ -15,9 +15,9 @@ import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
 import InterviewSetup from './pages/InterviewSetup';
 import InterviewSession from './pages/InterviewSession';
+import InterviewFeedback from './pages/InterviewFeedback';
 
 // Placeholders
-const InterviewFeedback = () => <div className="p-8 text-center text-2xl">Interview Feedback</div>;
 const InterviewHistory = () => <div className="p-8 text-center text-2xl">Interview History</div>;
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
 
