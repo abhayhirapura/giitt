@@ -73,8 +73,6 @@ export const submitAnswer = async (req: Request, res: Response, next: NextFuncti
     }
 
     const q = interview.questions[questionIndex];
-    
-    // Evaluate via Gemini
     const evaluation = await evaluateAnswer(q.question, answer, interview.role, interview.difficulty);
 
     q.userAnswer = answer;
@@ -106,11 +104,9 @@ export const completeInterview = async (req: Request, res: Response, next: NextF
       return next(new AppError('Interview session not found.', 404));
     }
 
-    // Verify all questions have scores
     const scores: number[] = [];
     for (const q of interview.questions) {
       if (q.score === undefined) {
-        // Provide defaults for skipped/unanswered items
         q.score = 0;
         q.feedback = 'No answer provided. Failed to demonstrate competency.';
         q.userAnswer = '';
@@ -129,6 +125,23 @@ export const completeInterview = async (req: Request, res: Response, next: NextF
       success: true,
       message: 'Interview session completed successfully.',
       data: interview
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInterviewHistory = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    if (!req.user) return next(new AppError('Unauthenticated', 401));
+    
+    const history = await Interview.find({ userId: req.user.id })
+      .select('role difficulty techStack overallScore status createdAt')
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      data: history
     });
   } catch (error) {
     next(error);
