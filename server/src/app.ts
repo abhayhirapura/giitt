@@ -11,6 +11,7 @@ import interviewRoutes from './routes/interview';
 import resumeRoutes from './routes/resume';
 import codingRoutes from './routes/coding';
 import noteRoutes from './routes/note';
+import jobRoutes from './routes/job';
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use('/api/interviews', interviewRoutes);
 app.use('/api/resumes', resumeRoutes);
 app.use('/api/coding', codingRoutes);
 app.use('/api/notes', noteRoutes);
+app.use('/api/jobs', jobRoutes);
 
 app.get('/health', (req, res) => {
   res.status(200).json({
