@@ -19,6 +19,7 @@ import InterviewFeedback from './pages/InterviewFeedback';
 import InterviewHistory from './pages/InterviewHistory';
 import ResumeManager from './pages/ResumeManager';
 import CodingTracker from './pages/CodingTracker';
+import Notes from './pages/Notes';
 
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
 
@@ -60,6 +61,7 @@ export const App: React.FC = () => {
                 <Route path="/interviews" element={<InterviewHistory />} />
                 <Route path="/resumes" element={<ResumeManager />} />
                 <Route path="/coding" element={<CodingTracker />} />
+                <Route path="/notes" element={<Notes />} />
               </Route>
 
               {/* Fallback */}
