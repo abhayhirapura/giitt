@@ -12,6 +12,7 @@ import resumeRoutes from './routes/resume';
 import codingRoutes from './routes/coding';
 import noteRoutes from './routes/note';
 import jobRoutes from './routes/job';
+import searchRoutes from './routes/search';
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use('/api/resumes', resumeRoutes);
 app.use('/api/coding', codingRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/jobs', jobRoutes);
+app.use('/api/search', searchRoutes);
 
 app.get('/health', (req, res) => {
   res.status(200).json({
