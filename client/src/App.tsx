@@ -21,6 +21,7 @@ import ResumeManager from './pages/ResumeManager';
 import CodingTracker from './pages/CodingTracker';
 import Notes from './pages/Notes';
 import JobTracker from './pages/JobTracker';
+import GlobalSearch from './pages/GlobalSearch';
 
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
 
@@ -64,6 +65,7 @@ export const App: React.FC = () => {
                 <Route path="/coding" element={<CodingTracker />} />
                 <Route path="/notes" element={<Notes />} />
                 <Route path="/jobs" element={<JobTracker />} />
+                <Route path="/search" element={<GlobalSearch />} />
               </Route>
 
               {/* Fallback */}
