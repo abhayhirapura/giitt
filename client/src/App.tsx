@@ -22,6 +22,7 @@ import CodingTracker from './pages/CodingTracker';
 import Notes from './pages/Notes';
 import JobTracker from './pages/JobTracker';
 import GlobalSearch from './pages/GlobalSearch';
+import AdminPanel from './pages/AdminPanel';
 
 const NotFound = () => <div className="p-8 text-center text-red-500 text-3xl font-bold">404 - Not Found</div>;
 
@@ -66,6 +67,11 @@ export const App: React.FC = () => {
                 <Route path="/notes" element={<Notes />} />
                 <Route path="/jobs" element={<JobTracker />} />
                 <Route path="/search" element={<GlobalSearch />} />
+                
+                {/* Admin Only Route */}
+                <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+                  <Route path="/admin" element={<AdminPanel />} />
+                </Route>
               </Route>
 
               {/* Fallback */}
