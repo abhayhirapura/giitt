@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ShellLayout from '../layouts/ShellLayout';
 import api from '../services/api';
-import { Mic, MicOff, Send, HelpCircle, ArrowRight } from 'lucide-react';
+import { Mic, MicOff, HelpCircle, ArrowRight } from 'lucide-react';
 
 interface Question {
   question: string;
@@ -40,11 +40,11 @@ export const InterviewSession: React.FC = () => {
     try {
       await api.post(`/interviews/${id}/submit`, {
         questionIndex: index,
-        answer: answer.trim()
+        answer: answer.trim(),
       });
       setAnswer('');
       if (index + 1 < questions.length) {
-        setIndex(prev => prev + 1);
+        setIndex((prev) => prev + 1);
       } else {
         // Complete the entire interview
         await api.post(`/interviews/${id}/complete`);
@@ -59,12 +59,13 @@ export const InterviewSession: React.FC = () => {
 
   // Basic Speech to Text simulator/integration check
   const toggleSpeech = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
       alert('Speech recognition is not supported in this browser. Please use Google Chrome.');
       return;
     }
-    
+
     if (isListening) {
       setIsListening(false);
     } else {
@@ -72,12 +73,12 @@ export const InterviewSession: React.FC = () => {
       rec.continuous = false;
       rec.interimResults = false;
       rec.lang = 'en-US';
-      
+
       rec.onstart = () => setIsListening(true);
       rec.onend = () => setIsListening(false);
       rec.onresult = (e: any) => {
         const text = e.results[0][0].transcript;
-        setAnswer(prev => prev + (prev ? ' ' : '') + text);
+        setAnswer((prev) => prev + (prev ? ' ' : '') + text);
       };
       rec.start();
     }
@@ -122,12 +123,12 @@ export const InterviewSession: React.FC = () => {
               <div className="relative">
                 <textarea
                   value={answer}
-                  onChange={e => setAnswer(e.target.value)}
+                  onChange={(e) => setAnswer(e.target.value)}
                   rows={8}
                   className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 focus:outline-none focus:border-blue-500 transition leading-relaxed"
                   placeholder="Explain your approach, libraries used, complex trade-offs..."
                 />
-                
+
                 <button
                   type="button"
                   onClick={toggleSpeech}
@@ -146,7 +147,11 @@ export const InterviewSession: React.FC = () => {
                 disabled={submitting || !answer.trim()}
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-xl transition shadow-lg shadow-blue-600/30 disabled:opacity-50 flex items-center gap-2"
               >
-                {submitting ? 'Evaluating...' : (index + 1 === questions.length ? 'Submit & Finish' : 'Next Question')}
+                {submitting
+                  ? 'Evaluating...'
+                  : index + 1 === questions.length
+                    ? 'Submit & Finish'
+                    : 'Next Question'}
                 <ArrowRight size={18} />
               </button>
             </div>

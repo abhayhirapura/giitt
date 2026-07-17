@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ShellLayout from '../layouts/ShellLayout';
 import api from '../services/api';
-import { BookOpen, Pin, Trash, Plus, Search } from 'lucide-react';
+import { BookOpen, Pin, Search } from 'lucide-react';
 
 interface Note {
   _id: string;
@@ -15,7 +15,7 @@ export const Notes: React.FC = () => {
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  
+
   // Note Form State
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -76,10 +76,10 @@ export const Notes: React.FC = () => {
 
   const handleTogglePin = async (note: Note) => {
     try {
-      await api.put(`/notes/${note._id}`, { 
-        title: note.title, 
-        content: note.content, 
-        isPinned: !note.isPinned 
+      await api.put(`/notes/${note._id}`, {
+        title: note.title,
+        content: note.content,
+        isPinned: !note.isPinned,
       });
       await fetchNotes();
     } catch (err) {
@@ -87,9 +87,10 @@ export const Notes: React.FC = () => {
     }
   };
 
-  const filteredNotes = notes.filter(n => 
-    n.title.toLowerCase().includes(search.toLowerCase()) ||
-    n.content.toLowerCase().includes(search.toLowerCase())
+  const filteredNotes = notes.filter(
+    (n) =>
+      n.title.toLowerCase().includes(search.toLowerCase()) ||
+      n.content.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -98,7 +99,8 @@ export const Notes: React.FC = () => {
         <div>
           <h1 className="text-3xl font-extrabold">Study Notes & Cheat Sheets</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">
-            Store concept summaries, coding cheat-sheets, and structural patterns. Supports markdown text formats.
+            Store concept summaries, coding cheat-sheets, and structural patterns. Supports markdown
+            text formats.
           </p>
         </div>
 
@@ -112,7 +114,7 @@ export const Notes: React.FC = () => {
                 <input
                   type="text"
                   value={title}
-                  onChange={e => setTitle(e.target.value)}
+                  onChange={(e) => setTitle(e.target.value)}
                   className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-blue-500 text-sm"
                   placeholder="e.g. dynamic programming paradigms"
                   required
@@ -120,10 +122,12 @@ export const Notes: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-400 block mb-1">Content (Markdown Support)</label>
+                <label className="text-xs font-semibold text-slate-400 block mb-1">
+                  Content (Markdown Support)
+                </label>
                 <textarea
                   value={content}
-                  onChange={e => setContent(e.target.value)}
+                  onChange={(e) => setContent(e.target.value)}
                   rows={8}
                   className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 text-sm leading-relaxed"
                   placeholder="### Dynamic Programming...
@@ -138,10 +142,12 @@ export const Notes: React.FC = () => {
                   id="pin"
                   type="checkbox"
                   checked={isPinned}
-                  onChange={e => setIsPinned(e.target.checked)}
+                  onChange={(e) => setIsPinned(e.target.checked)}
                   className="h-4 w-4 text-blue-600 rounded border-slate-300"
                 />
-                <label htmlFor="pin" className="text-xs font-semibold text-slate-400">Pin to top</label>
+                <label htmlFor="pin" className="text-xs font-semibold text-slate-400">
+                  Pin to top
+                </label>
               </div>
 
               <div className="flex gap-2">
@@ -176,7 +182,7 @@ export const Notes: React.FC = () => {
               <input
                 type="text"
                 value={search}
-                onChange={e => setSearch(e.target.value)}
+                onChange={(e) => setSearch(e.target.value)}
                 className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2 focus:outline-none focus:border-blue-500 text-sm"
                 placeholder="Search notes..."
               />
@@ -190,24 +196,29 @@ export const Notes: React.FC = () => {
             ) : filteredNotes.length === 0 ? (
               <div className="glass p-12 text-center rounded-2xl flex flex-col items-center">
                 <BookOpen className="text-slate-300 dark:text-slate-800 mb-2" size={48} />
-                <span className="font-bold text-sm text-slate-400">No notes found matching search query.</span>
+                <span className="font-bold text-sm text-slate-400">
+                  No notes found matching search query.
+                </span>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredNotes.map(n => (
-                  <div key={n._id} className="glass p-5 rounded-2xl shadow relative flex flex-col justify-between">
+                {filteredNotes.map((n) => (
+                  <div
+                    key={n._id}
+                    className="glass p-5 rounded-2xl shadow relative flex flex-col justify-between"
+                  >
                     <div>
                       <div className="flex justify-between items-start mb-3 gap-2">
                         <h4 className="font-bold text-md line-clamp-1">{n.title}</h4>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={() => handleTogglePin(n)}
                           className={`p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 transition ${n.isPinned ? 'text-blue-500' : 'text-slate-400'}`}
                         >
                           <Pin size={14} className={n.isPinned ? 'fill-blue-500' : ''} />
                         </button>
                       </div>
-                      
+
                       <div className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed whitespace-pre-line line-clamp-4 mb-4">
                         {n.content}
                       </div>

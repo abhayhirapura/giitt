@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import api from '../services/api';
 
 export const Register: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
@@ -39,11 +39,12 @@ export const Register: React.FC = () => {
           </div>
           <h2 className="text-3xl font-extrabold mb-4">Registration Successful</h2>
           <p className="text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
-            We have sent a verification link to <strong className="text-slate-900 dark:text-white">{email}</strong>. 
-            Please open the link to verify your account.
+            We have sent a verification link to{' '}
+            <strong className="text-slate-900 dark:text-white">{email}</strong>. Please open the
+            link to verify your account.
           </p>
-          <Link 
-            to="/login" 
+          <Link
+            to="/login"
             className="inline-block w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl transition"
           >
             Go to Login

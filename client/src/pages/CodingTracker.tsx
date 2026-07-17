@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ShellLayout from '../layouts/ShellLayout';
 import api from '../services/api';
-import { Code, Plus, Sparkles, TrendingUp } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
 interface SolvedCount {
   easy: number;
@@ -46,7 +46,7 @@ export const CodingTracker: React.FC = () => {
     try {
       const response = await api.put('/coding/handles', {
         leetcodeHandle: leetcode,
-        codeforcesHandle: codeforces
+        codeforcesHandle: codeforces,
       });
       setData(response.data.data);
       alert('Handles connected and synchronized.');
@@ -71,7 +71,7 @@ export const CodingTracker: React.FC = () => {
   const total = counts.easy + counts.medium + counts.hard;
 
   // Simple Heatmap block representation
-  const heatmapSquares = Array.from({ length: 48 }, (_, i) => Math.floor(Math.random() * 4));
+  const heatmapSquares = Array.from({ length: 48 }, () => Math.floor(Math.random() * 4));
 
   return (
     <ShellLayout>
@@ -90,21 +90,25 @@ export const CodingTracker: React.FC = () => {
               <h3 className="font-bold mb-2">Connect Platform Profiles</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1">LeetCode Username</label>
+                  <label className="text-xs font-semibold text-slate-400 block mb-1">
+                    LeetCode Username
+                  </label>
                   <input
                     type="text"
                     value={leetcode}
-                    onChange={e => setLeetcode(e.target.value)}
+                    onChange={(e) => setLeetcode(e.target.value)}
                     className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-blue-500 text-sm"
                     placeholder="leetcode_user"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1">Codeforces Handle</label>
+                  <label className="text-xs font-semibold text-slate-400 block mb-1">
+                    Codeforces Handle
+                  </label>
                   <input
                     type="text"
                     value={codeforces}
-                    onChange={e => setCodeforces(e.target.value)}
+                    onChange={(e) => setCodeforces(e.target.value)}
                     className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-blue-500 text-sm"
                     placeholder="cf_tourist"
                   />
@@ -123,7 +127,9 @@ export const CodingTracker: React.FC = () => {
 
           <div className="glass p-6 rounded-2xl flex flex-col justify-center text-center">
             <h4 className="text-xs font-bold text-slate-400 mb-2">AGGREGATE SOLVED</h4>
-            <span className="text-4xl font-extrabold text-blue-600 dark:text-blue-400">{total}</span>
+            <span className="text-4xl font-extrabold text-blue-600 dark:text-blue-400">
+              {total}
+            </span>
             <span className="text-xs text-slate-500 mt-1">Problems completed</span>
           </div>
         </div>
@@ -131,8 +137,10 @@ export const CodingTracker: React.FC = () => {
         {/* Breakdown & Heatmap */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="glass p-6 rounded-2xl">
-            <h3 className="font-bold mb-4 flex items-center gap-1.5"><TrendingUp size={18} /> Difficulty Split</h3>
-            
+            <h3 className="font-bold mb-4 flex items-center gap-1.5">
+              <TrendingUp size={18} /> Difficulty Split
+            </h3>
+
             <div className="space-y-3">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
@@ -140,7 +148,10 @@ export const CodingTracker: React.FC = () => {
                   <span>{counts.easy}</span>
                 </div>
                 <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div className="bg-emerald-500 h-full" style={{ width: `${total ? (counts.easy / total) * 100 : 0}%` }} />
+                  <div
+                    className="bg-emerald-500 h-full"
+                    style={{ width: `${total ? (counts.easy / total) * 100 : 0}%` }}
+                  />
                 </div>
               </div>
 
@@ -150,7 +161,10 @@ export const CodingTracker: React.FC = () => {
                   <span>{counts.medium}</span>
                 </div>
                 <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div className="bg-amber-500 h-full" style={{ width: `${total ? (counts.medium / total) * 100 : 0}%` }} />
+                  <div
+                    className="bg-amber-500 h-full"
+                    style={{ width: `${total ? (counts.medium / total) * 100 : 0}%` }}
+                  />
                 </div>
               </div>
 
@@ -160,7 +174,10 @@ export const CodingTracker: React.FC = () => {
                   <span>{counts.hard}</span>
                 </div>
                 <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div className="bg-red-500 h-full" style={{ width: `${total ? (counts.hard / total) * 100 : 0}%` }} />
+                  <div
+                    className="bg-red-500 h-full"
+                    style={{ width: `${total ? (counts.hard / total) * 100 : 0}%` }}
+                  />
                 </div>
               </div>
             </div>
@@ -168,17 +185,17 @@ export const CodingTracker: React.FC = () => {
 
           <div className="glass p-6 rounded-2xl md:col-span-2">
             <h3 className="font-bold mb-4">Submission Frequency</h3>
-            
+
             <div className="flex flex-wrap gap-1.5">
               {heatmapSquares.map((intensity, idx) => {
                 const colors = [
                   'bg-slate-200 dark:bg-slate-800',
                   'bg-blue-500/20 text-blue-600',
                   'bg-blue-500/50',
-                  'bg-blue-600'
+                  'bg-blue-600',
                 ];
                 return (
-                  <div 
+                  <div
                     key={idx}
                     className={`h-6 w-6 rounded ${colors[intensity]} cursor-pointer transition hover:scale-110`}
                     title={`${intensity} solutions`}

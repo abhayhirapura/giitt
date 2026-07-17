@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Shield, Sparkles } from 'lucide-react';
 import api from '../services/api';
 
 export const Login: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -75,8 +74,8 @@ export const Login: React.FC = () => {
               <label className="text-sm font-medium" htmlFor="password">
                 Password
               </label>
-              <Link 
-                to="/forgot-password" 
+              <Link
+                to="/forgot-password"
                 className="text-xs text-blue-600 hover:text-blue-500 transition"
               >
                 Forgot password?
@@ -104,7 +103,10 @@ export const Login: React.FC = () => {
 
         <div className="text-center mt-8 text-sm">
           <span className="text-slate-500">Don't have an account? </span>
-          <Link to="/register" className="text-blue-600 hover:text-blue-500 font-semibold transition">
+          <Link
+            to="/register"
+            className="text-blue-600 hover:text-blue-500 font-semibold transition"
+          >
             Create Account
           </Link>
         </div>

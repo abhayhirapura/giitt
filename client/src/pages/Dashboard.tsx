@@ -1,24 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import ShellLayout from '../layouts/ShellLayout';
-import { 
-  Sparkles, 
-  FileText, 
-  Code, 
-  TrendingUp, 
-  Flame, 
-  Target, 
-  Activity 
-} from 'lucide-react';
-import api from '../services/api';
+import { Sparkles, FileText, Code, Flame, Target, Activity } from 'lucide-react';
 
 export const Dashboard: React.FC = () => {
-  const [stats, setStats] = useState({
+  const [stats] = useState({
     interviewScore: 84,
     totalInterviews: 12,
     resumeScore: 78,
     codingSolved: 145,
     streak: 6,
-    weeklyActivity: [1, 2, 0, 4, 3, 5, 2] // Sun-Sat
+    weeklyActivity: [1, 2, 0, 4, 3, 5, 2], // Sun-Sat
   });
   const [loading, setLoading] = useState(true);
 
@@ -31,10 +22,34 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   const cards = [
-    { name: 'AI Interview Score', val: `${stats.interviewScore}%`, desc: 'Average feedback score', icon: Target, color: 'text-blue-500 bg-blue-500/10' },
-    { name: 'Total Interviews', val: stats.totalInterviews, desc: 'Completed drills', icon: Sparkles, color: 'text-purple-500 bg-purple-500/10' },
-    { name: 'ATS Resume Score', val: `${stats.resumeScore}/100`, desc: 'Current resume version', icon: FileText, color: 'text-indigo-500 bg-indigo-500/10' },
-    { name: 'Coding Progress', val: stats.codingSolved, desc: 'LeetCode / CF problems', icon: Code, color: 'text-emerald-500 bg-emerald-500/10' },
+    {
+      name: 'AI Interview Score',
+      val: `${stats.interviewScore}%`,
+      desc: 'Average feedback score',
+      icon: Target,
+      color: 'text-blue-500 bg-blue-500/10',
+    },
+    {
+      name: 'Total Interviews',
+      val: stats.totalInterviews,
+      desc: 'Completed drills',
+      icon: Sparkles,
+      color: 'text-purple-500 bg-purple-500/10',
+    },
+    {
+      name: 'ATS Resume Score',
+      val: `${stats.resumeScore}/100`,
+      desc: 'Current resume version',
+      icon: FileText,
+      color: 'text-indigo-500 bg-indigo-500/10',
+    },
+    {
+      name: 'Coding Progress',
+      val: stats.codingSolved,
+      desc: 'LeetCode / CF problems',
+      icon: Code,
+      color: 'text-emerald-500 bg-emerald-500/10',
+    },
   ];
 
   if (loading) {
@@ -42,7 +57,7 @@ export const Dashboard: React.FC = () => {
       <ShellLayout>
         <div className="animate-pulse space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[1,2,3,4].map(i => (
+            {[1, 2, 3, 4].map((i) => (
               <div key={i} className="h-32 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
             ))}
           </div>
@@ -67,9 +82,14 @@ export const Dashboard: React.FC = () => {
           {cards.map((c) => {
             const Icon = c.icon;
             return (
-              <div key={c.name} className="glass p-6 rounded-2xl shadow-lg relative overflow-hidden transition-all hover:scale-[1.02]">
+              <div
+                key={c.name}
+                className="glass p-6 rounded-2xl shadow-lg relative overflow-hidden transition-all hover:scale-[1.02]"
+              >
                 <div className="flex justify-between items-start mb-4">
-                  <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{c.name}</span>
+                  <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                    {c.name}
+                  </span>
                   <div className={`p-2.5 rounded-xl ${c.color}`}>
                     <Icon size={20} />
                   </div>
@@ -88,14 +108,17 @@ export const Dashboard: React.FC = () => {
               <Activity size={20} className="text-blue-500" />
               <h3 className="font-bold text-lg">Weekly Activity</h3>
             </div>
-            
+
             <div className="h-44 flex items-end gap-3 px-4 pt-4 border-b border-slate-200 dark:border-slate-800">
               {stats.weeklyActivity.map((val, idx) => {
                 const heightPercent = (val / 5) * 100; // max value of 5
                 const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                 return (
-                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                    <div 
+                  <div
+                    key={idx}
+                    className="flex-1 flex flex-col items-center gap-2 h-full justify-end"
+                  >
+                    <div
                       className="w-full bg-blue-600/80 hover:bg-blue-600 rounded-t-lg transition-all shadow-md shadow-blue-500/20"
                       style={{ height: `${Math.max(heightPercent, 5)}%` }}
                     />

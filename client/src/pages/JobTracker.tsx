@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ShellLayout from '../layouts/ShellLayout';
 import api from '../services/api';
-import { Briefcase, ChevronRight, Plus, Trash } from 'lucide-react';
+import { ChevronRight, Plus, Trash } from 'lucide-react';
 
 interface Job {
   _id: string;
@@ -48,7 +48,7 @@ export const JobTracker: React.FC = () => {
         title,
         status,
         salaryRange: salary,
-        notes
+        notes,
       });
       setCompany('');
       setTitle('');
@@ -100,20 +100,23 @@ export const JobTracker: React.FC = () => {
         <div>
           <h1 className="text-3xl font-extrabold">Job Application Board</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">
-            Track interview pipelines, offers, and tech assessments. Click card action prompts to cycle statuses.
+            Track interview pipelines, offers, and tech assessments. Click card action prompts to
+            cycle statuses.
           </p>
         </div>
 
         {/* Add Job Form */}
         <div className="glass p-6 rounded-2xl">
-          <h3 className="font-bold mb-4 flex items-center gap-1.5"><Plus size={18} /> Add Application</h3>
+          <h3 className="font-bold mb-4 flex items-center gap-1.5">
+            <Plus size={18} /> Add Application
+          </h3>
           <form onSubmit={handleAddJob} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div>
               <label className="text-xs font-semibold text-slate-400 block mb-1">Company</label>
               <input
                 type="text"
                 value={company}
-                onChange={e => setCompany(e.target.value)}
+                onChange={(e) => setCompany(e.target.value)}
                 className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 focus:outline-none focus:border-blue-500 text-sm"
                 placeholder="Google"
                 required
@@ -125,7 +128,7 @@ export const JobTracker: React.FC = () => {
               <input
                 type="text"
                 value={title}
-                onChange={e => setTitle(e.target.value)}
+                onChange={(e) => setTitle(e.target.value)}
                 className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 focus:outline-none focus:border-blue-500 text-sm"
                 placeholder="Frontend Engineer Intern"
                 required
@@ -133,13 +136,19 @@ export const JobTracker: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-400 block mb-1">Pipeline State</label>
+              <label className="text-xs font-semibold text-slate-400 block mb-1">
+                Pipeline State
+              </label>
               <select
                 value={status}
-                onChange={e => setStatus(e.target.value as Job['status'])}
+                onChange={(e) => setStatus(e.target.value as Job['status'])}
                 className="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 focus:outline-none focus:border-blue-500 text-sm"
               >
-                {columns.map(c => <option key={c} value={c}>{c}</option>)}
+                {columns.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -154,8 +163,8 @@ export const JobTracker: React.FC = () => {
 
         {/* Kanban Board Grid */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-          {columns.map(col => {
-            const colJobs = jobs.filter(j => j.status === col);
+          {columns.map((col) => {
+            const colJobs = jobs.filter((j) => j.status === col);
             const badgeColors = {
               Applied: 'bg-blue-500/10 text-blue-600',
               OA: 'bg-purple-500/10 text-purple-600',
@@ -167,17 +176,24 @@ export const JobTracker: React.FC = () => {
               <div key={col} className="glass p-4 rounded-2xl flex flex-col gap-4 min-h-[300px]">
                 <div className="flex justify-between items-center px-1">
                   <span className="font-bold text-sm">{col}</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColors[col]}`}>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeColors[col]}`}
+                  >
                     {colJobs.length}
                   </span>
                 </div>
 
                 <div className="space-y-3 flex-1">
-                  {colJobs.map(job => (
-                    <div key={job._id} className="bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl relative shadow-sm group">
+                  {colJobs.map((job) => (
+                    <div
+                      key={job._id}
+                      className="bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-4 rounded-xl relative shadow-sm group"
+                    >
                       <h4 className="font-bold text-sm line-clamp-1">{job.company}</h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{job.title}</p>
-                      
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {job.title}
+                      </p>
+
                       <div className="flex gap-2 justify-end border-t border-slate-200 dark:border-slate-800 pt-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button
                           type="button"

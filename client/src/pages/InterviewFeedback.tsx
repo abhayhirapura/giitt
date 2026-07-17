@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ShellLayout from '../layouts/ShellLayout';
 import api from '../services/api';
-import { Award, Sparkles, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Award, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface QuestionDetails {
@@ -31,13 +31,13 @@ export const InterviewFeedback: React.FC = () => {
       try {
         const response = await api.get(`/interviews/${id}`);
         setData(response.data.data);
-        
+
         // Trigger celebratory confetti if score is high
         if (response.data.data.overallScore >= 75) {
           confetti({
             particleCount: 100,
             spread: 70,
-            origin: { y: 0.6 }
+            origin: { y: 0.6 },
           });
         }
       } catch (err) {
@@ -62,7 +62,9 @@ export const InterviewFeedback: React.FC = () => {
   if (!data) {
     return (
       <ShellLayout>
-        <div className="text-center text-red-500 py-10 font-bold">Feedback data not loaded correctly.</div>
+        <div className="text-center text-red-500 py-10 font-bold">
+          Feedback data not loaded correctly.
+        </div>
       </ShellLayout>
     );
   }
@@ -102,7 +104,7 @@ export const InterviewFeedback: React.FC = () => {
         {/* Breakdown Accordion */}
         <div className="space-y-4">
           <h3 className="text-xl font-bold">Detailed Question Analysis</h3>
-          
+
           <div className="space-y-3">
             {data.questions.map((q, idx) => {
               const isExpanded = expandedIndex === idx;
@@ -117,11 +119,15 @@ export const InterviewFeedback: React.FC = () => {
                       <span className="h-8 w-8 bg-slate-200 dark:bg-slate-800 rounded-lg flex items-center justify-center font-bold text-sm shrink-0">
                         {idx + 1}
                       </span>
-                      <p className="font-bold truncate max-w-[400px] md:max-w-[550px]">{q.question}</p>
+                      <p className="font-bold truncate max-w-[400px] md:max-w-[550px]">
+                        {q.question}
+                      </p>
                     </div>
-                    
+
                     <div className="flex items-center gap-4 shrink-0">
-                      <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${q.score >= 8 ? 'bg-emerald-500/10 text-emerald-600' : q.score >= 5 ? 'bg-amber-500/10 text-amber-500' : 'bg-red-500/10 text-red-500'}`}>
+                      <span
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full ${q.score >= 8 ? 'bg-emerald-500/10 text-emerald-600' : q.score >= 5 ? 'bg-amber-500/10 text-amber-500' : 'bg-red-500/10 text-red-500'}`}
+                      >
                         {q.score} / 10
                       </span>
                       {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
@@ -131,7 +137,9 @@ export const InterviewFeedback: React.FC = () => {
                   {isExpanded && (
                     <div className="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-100/30 dark:bg-slate-900/30 space-y-4">
                       <div>
-                        <span className="text-xs font-semibold text-slate-400 block mb-1">YOUR ANSWER</span>
+                        <span className="text-xs font-semibold text-slate-400 block mb-1">
+                          YOUR ANSWER
+                        </span>
                         <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                           {q.userAnswer || 'Skipped.'}
                         </p>
@@ -140,7 +148,9 @@ export const InterviewFeedback: React.FC = () => {
                       <div className="flex gap-3 bg-blue-500/5 border border-blue-500/10 rounded-xl p-4">
                         <Sparkles className="text-blue-500 shrink-0" size={16} />
                         <div>
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 block mb-1">AI FEEDBACK</span>
+                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 block mb-1">
+                            AI FEEDBACK
+                          </span>
                           <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                             {q.feedback}
                           </p>
@@ -155,14 +165,14 @@ export const InterviewFeedback: React.FC = () => {
         </div>
 
         <div className="flex justify-end gap-4">
-          <Link 
-            to="/interviews/new" 
+          <Link
+            to="/interviews/new"
             className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition"
           >
             Start New Assessment
           </Link>
-          <Link 
-            to="/dashboard" 
+          <Link
+            to="/dashboard"
             className="glass hover:bg-slate-200/50 dark:hover:bg-slate-800/50 font-semibold px-6 py-3 rounded-xl transition"
           >
             Go Dashboard

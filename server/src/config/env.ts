@@ -4,19 +4,34 @@ import { logger } from './logger';
 
 dotenv.config();
 
+const isTest = process.env.NODE_ENV === 'test';
+
 const envSchema = z.object({
   PORT: z.coerce.number().default(5000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  MONGODB_URI: z.string().url('MONGODB_URI must be a valid connection string'),
-  JWT_SECRET: z.string().min(8, 'JWT_SECRET must be at least 8 chars'),
-  JWT_REFRESH_SECRET: z.string().min(8, 'JWT_REFRESH_SECRET must be at least 8 chars'),
+  MONGODB_URI: z
+    .string()
+    .url()
+    .default(
+      isTest
+        ? 'mongodb://127.0.0.1:27017/interview-prep-test'
+        : 'mongodb://127.0.0.1:27017/interview-prep'
+    ),
+  JWT_SECRET: z
+    .string()
+    .min(8)
+    .default(isTest ? 'testsecretkey' : 'supersecretjwtkeychangeinproduction'),
+  JWT_REFRESH_SECRET: z
+    .string()
+    .min(8)
+    .default(isTest ? 'testrefreshsecretkey' : 'supersecretrefreshjwtkeychangeinproduction'),
   JWT_ACCESS_EXPIRY: z.string().default('15m'),
   JWT_REFRESH_EXPIRY: z.string().default('7d'),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
-  
+
   // Gemini AI Key is optional for local development (enables mock system fallback)
   GEMINI_API_KEY: z.string().optional(),
-  
+
   // Services
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
